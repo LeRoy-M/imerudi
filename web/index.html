@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Scraper</title>
+    <link rel="stylesheet" href="./static/assets/css/output.css" />
+    <script src="./static/assets/js/htmx.min.js"></script>
+  </head>
+  <body class="bg-linear-to-br from-indigo-500 to-purple-600 min-h-screen p-8">
+    <div class="max-w-3xl mx-auto bg-white rounded-xl p-8 shadow-2xl">
+      <h1 class="text-3xl font-bold text-gray-800 text-center mb-2">
+        Product Scraper
+      </h1>
+      <p class="text-gray-600 text-center mb-8">
+        Enter a product URL to scrape details
+      </p>
+
+      <form
+        hx-post="/api/scrape"
+        hx-target="#productList"
+        hx-swap="innerHTML"
+        hx-indicator="#loading"
+        class="mb-8"
+      >
+        <div class="flex gap-4">
+          <input
+            type="url"
+            name="url"
+            placeholder="https://example.com/product"
+            required
+            class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-lg text-base focus:outline-none focus:border-indigo-500 transition-colors"
+          />
+          <button
+            type="submit"
+            class="px-8 py-3 bg-indigo-500 text-white rounded-lg font-medium hover:bg-indigo-600 transition-colors"
+          >
+            Scrape
+          </button>
+        </div>
+      </form>
+
+      <div id="loading" class="htmx-indicator text-center py-8">
+        <div
+          class="w-10 h-10 border-4 border-gray-200 border-t-indigo-500 rounded-full animate-spin mx-auto mb-4"
+        ></div>
+        <p class="text-gray-600">Scraping product...</p>
+      </div>
+
+      <div
+        id="productList"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      ></div>
+    </div>
+  </body>
+</html>
