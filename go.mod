@@ -1,3 +1,3 @@
-module now-available
+module imerudi
 
 go 1.25.7

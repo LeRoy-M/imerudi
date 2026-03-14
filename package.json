@@ -1,8 +1,14 @@
 {
-	"dependencies": {
-		"@tailwindcss/cli": "^4.2.1"
-	},
-	"devDependencies": {
-		"tailwindcss": "^4.2.1"
-	}
+    "name": "imerudi",
+    "version": "1.0.0",
+    "scripts": {
+        "build": "tailwindcss build -i web/static/styles/main.css -o web/static/assets/css/styles.css",
+        "watch": "tailwindcss build -i web/static/styles/main.css -o web/static/assets/css/styles.css --watch"
+    },
+    "dependencies": {
+        "@tailwindcss/cli": "^4.2.1"
+    },
+    "devDependencies": {
+        "tailwindcss": "^4.2.1"
+    }
 }

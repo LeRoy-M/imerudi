@@ -20,7 +20,7 @@ coverage.*
 profile.cov
 
 # Dependency directories
-# favicon_io*/
+favicon_io*/
 
 # Go workspace file
 go.work
